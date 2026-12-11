@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Layers2, Search, Star, Trash2, X } from 'lucide-react';
+import { toast } from 'react-toastify';
 
 const categories = ['All tools', 'Frontend', 'Backend', 'Database', 'Language', 'Styling', 'DevOps'];
 
@@ -28,21 +29,27 @@ export function TechnologyCatalog() {
   function addToStack(technology) {
     if (stack.some((item) => item.id === technology.id)) {
       setStackMessage(`${technology.name} is already in your stack.`);
+      toast.warning(`${technology.name} is already in your stack.`);
       return;
     }
     setStack((items) => [...items, technology]);
     setStackMessage(`${technology.name} added to your stack.`);
+    toast.success(`${technology.name} added to your stack.`);
   }
 
   function removeFromStack(id) {
     const removed = stack.find((item) => item.id === id);
     setStack((items) => items.filter((item) => item.id !== id));
-    setStackMessage(removed ? `${removed.name} removed from your stack.` : '');
+    if (removed) {
+      setStackMessage(`${removed.name} removed from your stack.`);
+      toast.info(`${removed.name} removed from your stack.`);
+    }
   }
 
   function clearStack() {
     setStack([]);
     setStackMessage('Your stack is clear.');
+    toast.info('Your stack has been cleared.');
   }
 
   useEffect(() => {
