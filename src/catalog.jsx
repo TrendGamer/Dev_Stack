@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Search, Star } from 'lucide-react';
+import { ArrowUpRight, Check, Layers2, Search, Star, Trash2, X } from 'lucide-react';
 
 const categories = ['All tools', 'Frontend', 'Backend', 'Database', 'Language', 'Styling', 'DevOps'];
 
-function TechnologyCard({ technology }) {
+function TechnologyCard({ technology, added, onAdd }) {
   return (
     <article className="tech-card">
       <div className="card-topline"><div className="tech-icon"><img src={technology.icon} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} /></div><span className="tech-badge">{technology.badge}</span></div>
       <h3>{technology.name}</h3>
       <p className="tech-description">{technology.description}</p>
       <div className="tech-meta"><span className="category-chip">{technology.category}</span><span className="difficulty">{technology.difficulty}</span><span className="rating"><Star size={14} fill="currentColor" /> {technology.rating}</span></div>
-      <button className="card-cta" type="button">Explore tool <ArrowUpRight size={16} /></button>
+      <button className={`card-cta ${added ? 'is-added' : ''}`} type="button" disabled={added} onClick={() => onAdd(technology)}>
+        {added ? <><Check size={15} /> Added to your stack</> : <>Add to your stack <ArrowUpRight size={16} /></>}
+      </button>
     </article>
   );
 }
@@ -20,6 +22,28 @@ export function TechnologyCatalog() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All tools');
   const [query, setQuery] = useState('');
+  const [stack, setStack] = useState([]);
+  const [stackMessage, setStackMessage] = useState('');
+
+  function addToStack(technology) {
+    if (stack.some((item) => item.id === technology.id)) {
+      setStackMessage(`${technology.name} is already in your stack.`);
+      return;
+    }
+    setStack((items) => [...items, technology]);
+    setStackMessage(`${technology.name} added to your stack.`);
+  }
+
+  function removeFromStack(id) {
+    const removed = stack.find((item) => item.id === id);
+    setStack((items) => items.filter((item) => item.id !== id));
+    setStackMessage(removed ? `${removed.name} removed from your stack.` : '');
+  }
+
+  function clearStack() {
+    setStack([]);
+    setStackMessage('Your stack is clear.');
+  }
 
   useEffect(() => {
     let active = true;
@@ -48,7 +72,19 @@ export function TechnologyCatalog() {
         </div>
         <label className="search-box"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a technology" aria-label="Find a technology" /></label>
       </div>
-      {loading ? <div className="loading-state"><span className="spinner" />Loading technologies…</div> : visibleTechnologies.length ? <><p className="result-count" aria-live="polite">Showing {visibleTechnologies.length} {visibleTechnologies.length === 1 ? "technology" : "technologies"}</p><div className="technology-grid">{visibleTechnologies.map((technology) => <TechnologyCard key={technology.id} technology={technology} />)}</div></> : <div className="empty-results"><span>⌕</span><h3>No matching technologies</h3><p>Try another keyword or choose a different category.</p></div>}
+      {loading ? <div className="loading-state"><span className="spinner" />Loading technologies…</div> : <div className="catalog-layout">
+        <div className="catalog-results">
+          {visibleTechnologies.length ? <><p className="result-count" aria-live="polite">Showing {visibleTechnologies.length} {visibleTechnologies.length === 1 ? 'technology' : 'technologies'}</p><div className="technology-grid">{visibleTechnologies.map((technology) => <TechnologyCard key={technology.id} technology={technology} added={stack.some((item) => item.id === technology.id)} onAdd={addToStack} />)}</div></> : <div className="empty-results"><span>⌕</span><h3>No matching technologies</h3><p>Try another keyword or choose a different category.</p></div>}
+        </div>
+        <aside className="stack-panel" aria-labelledby="stack-title">
+          <div className="stack-heading"><div className="stack-heading-icon"><Layers2 size={17} /></div><div><h3 id="stack-title">Your Stack</h3><p>{stack.length} {stack.length === 1 ? 'technology' : 'technologies'} selected</p></div></div>
+          <div className="stack-items" aria-live="polite">
+            {stack.length ? stack.map((technology) => <div className="stack-item" key={technology.id}><div className="tech-icon"><img src={technology.icon} alt="" /></div><div className="stack-item-copy"><b>{technology.name}</b><span>{technology.category}</span></div><button className="remove-item" type="button" aria-label={`Remove ${technology.name} from stack`} onClick={() => removeFromStack(technology.id)}><X size={16} /></button></div>) : <div className="stack-empty"><span className="empty-stack-icon"><Layers2 size={22} /></span><b>Your stack is taking shape</b><p>Add a technology to start planning your toolkit.</p></div>}
+          </div>
+          {stack.length > 0 && <button className="clear-stack" type="button" onClick={clearStack}><Trash2 size={14} /> Clear stack</button>}
+          <p className="stack-message" role="status">{stackMessage}</p>
+        </aside>
+      </div>}
     </div>
   );
 }
