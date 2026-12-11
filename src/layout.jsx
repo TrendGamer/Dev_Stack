@@ -51,3 +51,29 @@ export function Hero() {
     </section>
   );
 }
+
+export function Footer() {
+  return (
+    <footer className="site-footer" id="contact">
+      <div className="footer-main page-width">
+        <div className="footer-brand" id="about">
+          <a className="brand" href="#home"><span className="brand-mark">DS</span><span>Dev <b>Stack</b></span></a>
+          <p>A practical guide to the tools and technologies behind your next great idea.</p>
+          <div className="social-links" aria-label="Social links">
+            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://x.com" target="_blank" rel="noreferrer">Twitter</a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <FooterGroup title="Product" links={[["Home", "#home"], ["Technologies", "#technologies"], ["Projects", "#projects"]]} />
+        <FooterGroup title="Company" links={[["About", "#about"], ["Contact", "#contact"], ["Careers", "#about"]]} />
+        <FooterGroup title="Legal" links={[["Privacy Policy", "#privacy"], ["Terms of Service", "#terms"]]} />
+      </div>
+      <div className="footer-bottom page-width"><span>© {new Date().getFullYear()} Dev Stack. All rights reserved.</span><div><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div></div>
+    </footer>
+  );
+}
+
+function FooterGroup({ title, links }) {
+  return <nav className="footer-group" aria-label={title}><h3>{title}</h3>{links.map(([label, href]) => <a href={href} key={label}>{label}</a>)}</nav>;
+}

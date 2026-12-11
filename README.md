@@ -1,17 +1,19 @@
 # Dev Stack
 
-Dev Stack is a responsive catalog for exploring the technologies used to build modern software. This repository is being developed in milestones from the Programming Hero B14-A05 assignment.
-
-## Current milestone
-
-The first milestone includes a responsive navigation bar, hero section, and a searchable, category-filtered technology catalog loaded from a JSON file. Stack building, toast notifications, and the footer are planned for a later update.
+Dev Stack is a responsive guide to the tools and technologies used to build modern software. It is being developed in milestones from the Programming Hero B14-A05 assignment.
 
 ## Built with
 
 - React and Vite
 - JavaScript (ES modules)
-- Lucide icons
-- CSS with responsive layouts and a shared orange-to-violet brand gradient
+- React-Toastify and Lucide icons
+- Responsive CSS and JSON technology data
+
+## Features
+
+- Search and filter a catalog of 12 technologies loaded from JSON
+- Build a personal stack with add, remove, and clear actions
+- Responsive layout with toast feedback for stack changes
 
 ## Run locally
 
@@ -22,14 +24,12 @@ npm run dev
 
 Create a production build with `npm run build`.
 
-## Current features
+## React questions
 
-- Responsive navigation and project introduction
-- Twelve curated technologies loaded from `public/technologies.json`
-- Search and category filters for the technology catalog
-
-## Planned next
-
-- Add and remove technologies in a personal stack
-- Toast feedback and empty-stack state
-- Project footer and remaining assignment documentation
+1. **What is JSX, and why is it used in React?** JSX lets us write markup-like UI inside JavaScript. React turns it into elements to display.
+2. **What is the difference between props and state?** Props are values a component receives from its parent. State is data the component manages and can update.
+3. **What does `useState` do, and where is it used here?** It stores changing values. The catalog uses it for search, filters, loaded data, and the selected stack.
+4. **What does `useEffect` do, and why load JSON with it?** It runs side effects after rendering. Here it fetches the technology JSON when the catalog appears.
+5. **Why does each `.map()` item need a unique `key`?** Keys help React identify which list items changed, moved, or were removed.
+6. **What is conditional rendering?** Showing UI only when a condition is true. The stack displays an empty message when it has no selected technologies.
+7. **How does a parent pass data to a child, and how can a child send something back?** A parent passes values and callbacks as props. The child calls a callback to ask the parent to update something.

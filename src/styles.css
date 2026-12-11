@@ -106,3 +106,18 @@ h1 { margin: 26px 0 18px; font-size: clamp(48px, 5.4vw, 72px); line-height: 1.02
 @media (min-width: 1280px) { .catalog-results .technology-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .catalog-layout { grid-template-columns: minmax(0, 1fr); }.stack-panel { position: static; min-height: 0; }.stack-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }.stack-empty { min-height: 140px; }.catalog-results .technology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .catalog-layout { gap: 17px; }.catalog-results .technology-grid { grid-template-columns: 1fr; }.stack-panel { padding: 16px; }.stack-items { grid-template-columns: 1fr; } }
+
+.site-footer { border-top: 1px solid #edf0f4; background: #fcfcfe; }
+.footer-main { display: grid; grid-template-columns: minmax(240px, 1.65fr) repeat(3, minmax(110px, .7fr)); gap: 55px; padding-top: 55px; padding-bottom: 47px; }
+.footer-brand .brand { font-size: 18px; }
+.footer-brand p { max-width: 315px; margin: 17px 0; color: #7c889c; font-size: 11px; line-height: 1.75; }
+.social-links { display: flex; gap: 18px; }
+.social-links a { color: #46536a; font-size: 10px; font-weight: 600; }
+.social-links a:hover, .footer-group a:hover, .footer-bottom a:hover { color: #dc3981; }
+.footer-group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-group h3 { margin: 2px 0 4px; color: #242e40; font-size: 10px; letter-spacing: .6px; text-transform: uppercase; }
+.footer-group a { color: #7c889c; font-size: 10px; }
+.footer-bottom { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid #edf0f4; color: #9aa4b4; font-size: 9px; }
+.footer-bottom div { display: flex; gap: 22px; }
+.footer-bottom a { color: #8d98aa; }
+@media (max-width: 700px) { .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 22px; padding-top: 38px; padding-bottom: 34px; }.footer-brand { grid-column: 1 / -1; }.footer-brand p { margin: 12px 0; }.footer-bottom { min-height: 60px; font-size: 8px; } }
