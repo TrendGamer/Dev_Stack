@@ -13,6 +13,7 @@ Dev Stack is a responsive guide to the tools and technologies used to build mode
 
 - Search and filter a catalog of 12 technologies loaded from JSON
 - Build a personal stack with add, remove, and clear actions
+- Keep your selected stack after refreshing the page
 - Responsive layout with toast feedback for stack changes
 
 ## Run locally

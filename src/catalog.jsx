@@ -23,7 +23,14 @@ export function TechnologyCatalog() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All tools');
   const [query, setQuery] = useState('');
-  const [stack, setStack] = useState([]);
+  const [stack, setStack] = useState(() => {
+    try {
+      const savedStack = JSON.parse(window.localStorage.getItem('dev-stack') || '[]');
+      return Array.isArray(savedStack) ? savedStack : [];
+    } catch {
+      return [];
+    }
+  });
   const [stackMessage, setStackMessage] = useState('');
 
   function addToStack(technology) {
@@ -64,6 +71,14 @@ export function TechnologyCatalog() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('dev-stack', JSON.stringify(stack));
+    } catch {
+      setStackMessage('Your stack could not be saved in this browser.');
+    }
+  }, [stack]);
 
   const visibleTechnologies = technologies.filter((technology) => {
     const matchesCategory = activeCategory === 'All tools' || technology.category === activeCategory;
