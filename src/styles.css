@@ -121,3 +121,10 @@ h1 { margin: 26px 0 18px; font-size: clamp(48px, 5.4vw, 72px); line-height: 1.02
 .footer-bottom div { display: flex; gap: 22px; }
 .footer-bottom a { color: #8d98aa; }
 @media (max-width: 700px) { .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 22px; padding-top: 38px; padding-bottom: 34px; }.footer-brand { grid-column: 1 / -1; }.footer-brand p { margin: 12px 0; }.footer-bottom { min-height: 60px; font-size: 8px; } }
+
+.load-error { min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; }
+.load-error-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #fff1f3; color: #d34b62; font-size: 20px; font-weight: 700; }
+.load-error h3 { margin: 14px 0 5px; color: #253047; font-size: 15px; }
+.load-error p { max-width: 360px; margin: 0; color: #8590a2; font-size: 11px; line-height: 1.6; }
+.load-error button { margin-top: 16px; padding: 9px 15px; border: 0; border-radius: 8px; background: var(--brand-gradient); color: white; font-size: 11px; font-weight: 650; }
+.load-error button:hover { box-shadow: 0 7px 16px #e8467535; transform: translateY(-1px); }

@@ -21,6 +21,8 @@ function TechnologyCard({ technology, added, onAdd }) {
 export function TechnologyCatalog() {
   const [technologies, setTechnologies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [activeCategory, setActiveCategory] = useState('All tools');
   const [query, setQuery] = useState('');
   const [stack, setStack] = useState(() => {
@@ -61,16 +63,23 @@ export function TechnologyCatalog() {
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
+    setLoadError('');
     fetch('/technologies.json')
       .then((response) => {
         if (!response.ok) throw new Error('Technology data could not be loaded.');
         return response.json();
       })
       .then((data) => { if (active) setTechnologies(data); })
-      .catch(() => { if (active) setTechnologies([]); })
+      .catch(() => {
+        if (active) {
+          setTechnologies([]);
+          setLoadError('We could not load the technology catalog. Check your connection and try again.');
+        }
+      })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [loadAttempt]);
 
   useEffect(() => {
     try {
@@ -94,7 +103,7 @@ export function TechnologyCatalog() {
         </div>
         <label className="search-box"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a technology" aria-label="Find a technology" /></label>
       </div>
-      {loading ? <div className="loading-state"><span className="spinner" />Loading technologies…</div> : <div className="catalog-layout">
+      {loading ? <div className="loading-state"><span className="spinner" />Loading technologies…</div> : loadError ? <div className="load-error" role="alert"><span className="load-error-mark">!</span><h3>Catalog unavailable</h3><p>{loadError}</p><button type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Try again</button></div> : <div className="catalog-layout">
         <div className="catalog-results">
           {visibleTechnologies.length ? <><p className="result-count" aria-live="polite">Showing {visibleTechnologies.length} {visibleTechnologies.length === 1 ? 'technology' : 'technologies'}</p><div className="technology-grid">{visibleTechnologies.map((technology) => <TechnologyCard key={technology.id} technology={technology} added={stack.some((item) => item.id === technology.id)} onAdd={addToStack} />)}</div></> : <div className="empty-results"><span>⌕</span><h3>No matching technologies</h3><p>Try another keyword or choose a different category.</p></div>}
         </div>
