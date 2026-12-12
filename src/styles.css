@@ -134,3 +134,21 @@ h1 { margin: 26px 0 18px; font-size: clamp(48px, 5.4vw, 72px); line-height: 1.02
   .sign-in { display: inline-flex; padding: 7px 0; font-size: 10px; white-space: nowrap; }
   .sign-up { padding: 8px 10px; font-size: 10px; white-space: nowrap; }
 }
+
+.projects-section { padding-top: 32px; padding-bottom: 104px; }
+.projects-link { display: inline-flex; align-items: center; gap: 7px; padding-bottom: 5px; color: #58657a; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.projects-link:hover { color: #d72c79; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.project-card { display: flex; min-height: 242px; flex-direction: column; padding: 20px; border: 1px solid #e9edf3; border-radius: 14px; background: linear-gradient(150deg, #fff 55%, #fdf8fc); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.project-card:hover { transform: translateY(-3px); border-color: #ecd8e7; box-shadow: 0 13px 30px #252c3d0b; }
+.project-card-top { display: flex; align-items: center; justify-content: space-between; }
+.project-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #f0e4f1; border-radius: 11px; background: #fcf5fc; color: #a045a6; }
+.project-number { color: #c3cad4; font-size: 10px; font-weight: 700; letter-spacing: .7px; }
+.project-card h3 { margin: 17px 0 7px; color: #1c2639; font-size: 15px; letter-spacing: -.25px; }
+.project-card > p { min-height: 40px; margin: 0; color: #7a8699; font-size: 10px; line-height: 1.7; }
+.project-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.project-tools span { padding: 5px 7px; border-radius: 5px; background: #f3f5f8; color: #5a677b; font-size: 8px; }
+.project-card > a { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 11px; border-top: 1px solid #eef0f4; color: #444f63; font-size: 10px; font-weight: 600; }
+.project-card > a:hover { color: #d72c79; }
+@media (max-width: 900px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.project-card:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .projects-section { padding-top: 16px; padding-bottom: 72px; }.projects-section .section-heading { gap: 10px; }.projects-link { font-size: 9px; }.project-grid { grid-template-columns: 1fr; gap: 11px; }.project-card:last-child { grid-column: auto; }.project-card { min-height: 220px; } }

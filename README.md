@@ -1,6 +1,6 @@
 # Dev Stack
 
-Dev Stack is a responsive guide to the tools and technologies used to build modern software. It is being developed in milestones from the Programming Hero B14-A05 assignment.
+Dev Stack is a responsive guide to the tools and technologies used to build modern software. Explore curated tools, save a personal stack, and browse project ideas with suggested technologies.
 
 ## Built with
 
@@ -11,10 +11,10 @@ Dev Stack is a responsive guide to the tools and technologies used to build mode
 
 ## Features
 
-- Search and filter a catalog of 12 technologies loaded from JSON
-- Build a personal stack with add, remove, and clear actions
-- Keep your selected stack after refreshing the page
-- Responsive layout with toast feedback for stack changes
+- Search and filter 12 technologies loaded from JSON, with a loading state and retry on load errors
+- Build a personal stack with add, remove, clear, toast feedback, and browser storage
+- Browse starter combinations for a portfolio, API, or full-stack dashboard
+- Responsive navigation, hero, project showcase, and footer
 
 ## Run locally
 

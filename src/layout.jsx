@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Database, Layers2, Menu, X } from 'lucide-react';
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -48,6 +48,51 @@ export function Hero() {
         <div className="hero-note"><span className="avatar-stack"><i>R</i><i>JS</i><i>⌘</i></span><span>Made for curious builders</span><span className="note-separator">·</span><span>12 curated technologies</span></div>
       </div>
       <div className="hero-visual"><div className="visual-glow" /><img src="/banner-stack.png" alt="A colorful layered illustration of a development stack" /><div className="floating-label label-top"><span className="label-icon">✳</span><span><b>Build with confidence</b><small>Tools that work together</small></span></div><div className="floating-label label-bottom"><span className="status-dot" /><span><b>Your next idea</b><small>Starts with a great stack</small></span></div></div>
+    </section>
+  );
+}
+
+const projectIdeas = [
+  {
+    number: '01',
+    title: 'Personal portfolio',
+    description: 'Showcase your work with a fast, responsive home for your projects and experience.',
+    icon: Code2,
+    tools: ['React', 'Tailwind CSS', 'Vite'],
+  },
+  {
+    number: '02',
+    title: 'A dependable API',
+    description: 'Create a clear backend for your product with reliable data and room to grow.',
+    icon: Database,
+    tools: ['Node.js', 'Express', 'PostgreSQL'],
+  },
+  {
+    number: '03',
+    title: 'Full-stack dashboard',
+    description: 'Bring typed interfaces, server rendering, and containers together in one product.',
+    icon: Layers2,
+    tools: ['Next.js', 'TypeScript', 'Docker'],
+  },
+];
+
+export function Projects() {
+  return (
+    <section className="projects-section page-width" id="projects">
+      <div className="section-heading">
+        <div><div className="eyebrow">A FEW PLACES TO START</div><h2>Turn ideas into <span className="gradient-text">projects.</span></h2><p>Explore a few starter combinations, then make them your own.</p></div>
+        <a className="projects-link" href="#technologies">Browse all tools <ArrowUpRight size={15} /></a>
+      </div>
+      <div className="project-grid">
+        {projectIdeas.map(({ number, title, description, icon: Icon, tools }) => (
+          <article className="project-card" key={number}>
+            <div className="project-card-top"><span className="project-icon"><Icon size={19} /></span><span className="project-number">{number}</span></div>
+            <h3>{title}</h3><p>{description}</p>
+            <div className="project-tools">{tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+            <a href="#technologies">Explore this stack <ArrowRight size={14} /></a>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
